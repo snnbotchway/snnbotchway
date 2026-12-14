@@ -4,11 +4,11 @@ Agents have written all my code since January. In August I started building my o
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/prs-dark.svg"><img src="assets/prs-light.svg" alt="Merged PRs per month, stacked by lines per PR: 20, 21 and 27 from May to July 2026, then 23 in August, 66 in September, 164 in October and 454 in November" width="560"></picture>
 
-Since August: **805** PRs in **25+** repos. Half are under **226** lines and 90% are under **2,915**. Tests make up **22%** of the lines I change. [Here's a typical one.](https://github.com/snnbotchway/faultline/pull/22)
+Since August: **808** PRs in **30+** repos. Half are under **222** lines and 90% are under **2,915**. Tests make up **22%** of the lines I change. [Here's a typical one.](https://github.com/snnbotchway/faultline/pull/22)
 
 ### My best work is private
 
-[**742** of those 805 PRs](https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md) went to 20+ private projects for my employer and clients. All of it runs in production, and I can't link any of it. Think internal systems a business runs on every day, payment and messaging tools, and DeFi backends. Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com) and I'll walk you through it, as far as my NDAs allow.
+[**745** of those 808 PRs](https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md) went to 20+ private projects for my employer and clients. All of it runs in production, and I can't link any of it. Think internal systems a business runs on every day, payment and messaging tools, and DeFi backends. Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com) and I'll walk you through it, as far as my NDAs allow.
 
 ### What I can show
 
@@ -37,4 +37,4 @@ PRs of 5,000 lines or more | 45
 
 Hiring? Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com).
 
-<sub>Updated 13 Dec 2026 · <a href="https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md">How these numbers are counted</a></sub>
+<sub>Updated 14 Dec 2026 · <a href="https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md">How these numbers are counted</a></sub>
