@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-15",
   "surge_month": "2026-08",
   "line_cap_per_pr": 5000,
   "size_bands": [
@@ -156,26 +156,26 @@
       "xl": 23
     },
     "2026-12": {
-      "prs": 101,
-      "private": 101,
-      "additions": 62040,
-      "deletions": 40639,
+      "prs": 103,
+      "private": 103,
+      "additions": 64568,
+      "deletions": 41438,
       "s": 35,
-      "m": 34,
-      "l": 25,
+      "m": 35,
+      "l": 26,
       "xl": 7
     }
   },
   "since_surge": {
-    "prs": 808,
+    "prs": 810,
     "repos": "30+",
-    "private_prs": 745,
+    "private_prs": 747,
     "private_projects": "20+",
-    "large": 185,
+    "large": 186,
     "extra_large": 45,
-    "median": 222,
+    "median": 226,
     "p90": 2915,
-    "lines_shipped": 1204720,
+    "lines_shipped": 1208047,
     "test_share": 0.218
   },
   "baseline": {
