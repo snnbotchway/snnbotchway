@@ -12,7 +12,7 @@ STATS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(STATS_DIR))  # update.sh runs `python3 -I`, which leaves the script's folder off the path
 
 import prs_chart  # noqa: E402
-from charting import Anchor, Theme  # noqa: E402
+from charting import Anchor, Size, Theme  # noqa: E402
 from weekly import WeeklyPrs  # noqa: E402
 
 REPO_ROOT = STATS_DIR.parent
@@ -59,13 +59,6 @@ class LineKind(StrEnum):
 
 
 LINE_NAMES = {LineKind.ADDITIONS: "added", LineKind.DELETIONS: "deleted"}
-
-
-class SizeKey(StrEnum):
-    S = "s"
-    M = "m"
-    L = "l"
-    XL = "xl"
 
 
 @dataclass(frozen=True)
@@ -360,9 +353,9 @@ def readme(stats: dict, frame: Frame, weekly: WeeklyPrs) -> str:
         tests=math.floor(since["test_share"] * 100 + 0.5),
         shipped=compact(since["lines_shipped"]),
         large=f"{since['large']:,}",
-        large_floor=f"{floors[SizeKey.L]:,}",
+        large_floor=f"{floors[Size.L]:,}",
         extra_large=f"{since['extra_large']:,}",
-        extra_large_floor=f"{floors[SizeKey.XL]:,}",
+        extra_large_floor=f"{floors[Size.XL]:,}",
         updated=f"{generated.day} {generated:%b %Y}",
         method_url=METHOD_URL,
     )

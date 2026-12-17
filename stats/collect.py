@@ -5,8 +5,12 @@ import statistics
 import subprocess
 import sys
 from datetime import UTC, date, datetime, timedelta
-from enum import StrEnum
 from pathlib import Path
+
+STATS_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(STATS_DIR))  # update.sh runs `python -I`, which leaves the script's folder off the path
+
+from charting import Size  # noqa: E402
 
 USER = "snnbotchway"
 FIRST_MONTH = date(2025, 11, 1)
@@ -17,14 +21,7 @@ LINE_CAP_PER_PR = 5000
 DATA_FILE_LINE_LIMIT = 500
 
 CACHE_DIR = Path.home() / ".cache" / "profile-stats"
-OUT_FILE = Path(__file__).resolve().parent / "stats.json"
-
-
-class Size(StrEnum):
-    S = "s"
-    M = "m"
-    L = "l"
-    XL = "xl"
+OUT_FILE = STATS_DIR / "stats.json"
 
 
 SIZE_BANDS = [

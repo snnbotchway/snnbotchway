@@ -6,6 +6,13 @@ class Theme(StrEnum):
     DARK = "dark"
 
 
+class Size(StrEnum):
+    S = "s"
+    M = "m"
+    L = "l"
+    XL = "xl"
+
+
 class Anchor(StrEnum):
     START = "start"
     MIDDLE = "middle"

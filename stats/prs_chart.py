@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from enum import StrEnum
 from html import escape
 
-from charting import Anchor, Theme
+from charting import Anchor, Size, Theme
 from geist import FAMILY, Weight, font_face, text_width, wrap
 from weekly import RECENT_WEEKS, WeeklyPrs, short_date
 
@@ -27,13 +27,9 @@ class Role(StrEnum):
     AXIS = "axis"
     NEUTRAL = "neutral"
     ACCENT = "accent"
-    MIX0 = "mix0"
-    MIX1 = "mix1"
-    MIX2 = "mix2"
-    MIX3 = "mix3"
 
 
-MIX = (Role.MIX0, Role.MIX1, Role.MIX2, Role.MIX3)
+type Paint = Role | Size
 
 
 @dataclass(frozen=True)
@@ -84,17 +80,21 @@ COLOURS = {
     Theme.LIGHT: {
         Role.PAGE: "#ffffff", Role.INK: "#1f2328", Role.MUTED: "#59636e", Role.FAINT: "#818b98",
         Role.AXIS: "#d1d9e0", Role.NEUTRAL: "#c9d1d9", Role.ACCENT: oklch(0.60, 0.17, 38),
-        Role.MIX0: oklch(0.46, 0.14, 35), Role.MIX1: oklch(0.60, 0.17, 38),
-        Role.MIX2: oklch(0.76, 0.10, 42), Role.MIX3: oklch(0.88, 0.05, 45),
+        Size.S: oklch(0.46, 0.14, 35), Size.M: oklch(0.60, 0.17, 38),
+        Size.L: oklch(0.76, 0.10, 42), Size.XL: oklch(0.88, 0.05, 45),
     },
     Theme.DARK: {
         Role.PAGE: "#0d1117", Role.INK: "#f0f6fc", Role.MUTED: "#9198a1", Role.FAINT: "#768390",
         Role.AXIS: "#30363d", Role.NEUTRAL: "#3d444d", Role.ACCENT: oklch(0.72, 0.15, 45),
-        Role.MIX0: oklch(0.86, 0.10, 55), Role.MIX1: oklch(0.72, 0.15, 45),
-        Role.MIX2: oklch(0.55, 0.12, 40), Role.MIX3: oklch(0.40, 0.07, 38),
+        Size.S: oklch(0.86, 0.10, 55), Size.M: oklch(0.72, 0.15, 45),
+        Size.L: oklch(0.55, 0.12, 40), Size.XL: oklch(0.40, 0.07, 38),
     },
 }
 CURRENT_WEEK_TINT = {Theme.LIGHT: 0.22, Theme.DARK: 0.6}
+
+
+def class_token(paint: Paint) -> str:
+    return f"size-{paint}" if isinstance(paint, Size) else str(paint)
 
 
 def bar_top_path(x: float, y: float, w: float, h: float, r: float) -> str:
@@ -109,7 +109,7 @@ class Svg:
         self.parts: list[str] = []
         self.texts: list[str] = []
 
-    def paint(self, fill: Role | None = None, stroke: Role | None = None, current: bool = False) -> str:
+    def paint(self, fill: Paint | None = None, stroke: Paint | None = None, current: bool = False) -> str:
         if self.theme:
             colours = COLOURS[self.theme]
             attrs = [f'fill="{colours[fill]}"' if fill else 'fill="none"']
@@ -118,7 +118,8 @@ class Svg:
             if current:
                 attrs.append(f'fill-opacity="{CURRENT_WEEK_TINT[self.theme]}"')
             return " ".join(attrs)
-        classes = ([f"f-{fill}"] if fill else []) + ([f"s-{stroke}"] if stroke else []) + (["cur"] if current else [])
+        classes = (([f"f-{class_token(fill)}"] if fill else []) + ([f"s-{class_token(stroke)}"] if stroke else [])
+                   + (["cur"] if current else []))
         return f'class="{" ".join(classes)}"' + ("" if fill else ' fill="none"')
 
     def text(self, x: float, y: float, s: str, size: float, colour: Role = Role.INK,
@@ -129,7 +130,7 @@ class Svg:
         self.parts.append(f'<text x="{x:g}" y="{y:g}" font-size="{size}" font-weight="{weight}" {paint}{outline}'
                           f' text-anchor="{anchor}">{escape(s)}</text>')
 
-    def rect(self, x: float, y: float, w: float, h: float, colour: Role, rx: float = 0) -> None:
+    def rect(self, x: float, y: float, w: float, h: float, colour: Paint, rx: float = 0) -> None:
         r = f' rx="{rx:g}"' if rx else ""
         self.parts.append(f'<rect x="{x:g}" y="{y:g}" width="{w:g}" height="{h:g}" {self.paint(colour)}{r}/>')
 
@@ -151,8 +152,8 @@ class Svg:
             return css
 
         def rules(theme: Theme) -> str:
-            return ("".join(f".f-{role}{{fill:{hex_}}}.s-{role}{{stroke:{hex_}}}"
-                            for role, hex_ in COLOURS[theme].items())
+            return ("".join(f".f-{class_token(key)}{{fill:{hex_}}}.s-{class_token(key)}{{stroke:{hex_}}}"
+                            for key, hex_ in COLOURS[theme].items())
                     + f".cur{{fill-opacity:{CURRENT_WEEK_TINT[theme]}}}")
 
         return css + rules(Theme.LIGHT) + f"@media (prefers-color-scheme: dark){{{rules(Theme.DARK)}}}"
@@ -323,7 +324,7 @@ def draw_size_strip(svg: Svg, layout: Layout, data: WeeklyPrs, y: float) -> floa
             continue
         g = 2 if j < len(segments) - 1 else 0
         x0, x1 = (round(x), round(x + w) - g) if layout.crisp else (x, x + w - g)
-        svg.rect(x0, y, max(x1 - x0, 1), STRIP_HEIGHT, MIX[j])
+        svg.rect(x0, y, max(x1 - x0, 1), STRIP_HEIGHT, data.bands[j].size)
     y += STRIP_HEIGHT + layout.small + 8
     if layout.crisp:
         taken = -math.inf
@@ -339,7 +340,7 @@ def draw_size_strip(svg: Svg, layout: Layout, data: WeeklyPrs, y: float) -> floa
     for j, band in enumerate(data.bands):
         cx, ry = (0 if j % 2 == 0 else layout.width / 2), y + (j // 2) * (layout.small + 8)
         pct = f"{band.share}%"
-        svg.rect(cx, ry - 8, 8, 8, MIX[j], rx=1.5)
+        svg.rect(cx, ry - 8, 8, 8, band.size, rx=1.5)
         svg.text(cx + 13, ry, pct, layout.small, weight=Weight.BOLD)
         svg.text(cx + 13 + text_width(pct, layout.small, Weight.BOLD) + 4, ry, band.label, layout.small, Role.MUTED)
     return y + layout.small + 8

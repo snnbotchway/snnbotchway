@@ -1,6 +1,8 @@
 from dataclasses import dataclass
 from datetime import date, timedelta
 
+from charting import Size
+
 WINDOW_WEEKS = 40
 RECENT_WEEKS = 4
 DAYS_IN_WEEK = 7
@@ -18,6 +20,7 @@ class Week:
 
 @dataclass(frozen=True)
 class Band:
+    size: Size
     label: str
     count: int
     share: int
@@ -40,9 +43,9 @@ class WeeklyPrs:
         self.peak = max(self.weeks, key=lambda w: w.prs)
         since = stats["since_surge"]
         self.since_prs, self.median = since["prs"], since["median"]
-        counts = [(band["label"], since["sizes"][band["key"]]) for band in stats["size_bands"]]
-        total = sum(count for _, count in counts) or 1
-        self.bands = [Band(label, count, round(count / total * 100)) for label, count in counts]
+        counts = [(Size(band["key"]), band["label"], since["sizes"][band["key"]]) for band in stats["size_bands"]]
+        total = sum(count for _, _, count in counts) or 1
+        self.bands = [Band(size, label, count, round(count / total * 100)) for size, label, count in counts]
 
     @property
     def multiple(self) -> int | None:
