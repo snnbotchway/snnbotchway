@@ -5,8 +5,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-python3 -I stats/collect.py
-python3 -I stats/render.py
+uv run --frozen python -I stats/collect.py
+uv run --frozen python -I stats/render.py
 
 git add stats/stats.json assets README.md
 if git diff --cached --quiet; then
