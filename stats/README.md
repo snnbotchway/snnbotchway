@@ -10,6 +10,14 @@ A merged PR counts once. These are left out because they carry work already coun
 - PRs that sync a fork with its upstream project
 - reverts and dependency bumps
 
+## PRs per week
+
+The PR chart counts merged PRs by the week they were merged in: ISO weeks, Monday to Sunday, by the UTC merge date. It shows the last 40 weeks, starting no earlier than nine weeks before 3 August 2026, the week I started building my agent workflow. The current week is drawn as it stands and marked "so far".
+
+**The multiplier** in the headline is the average of the last 4 full weeks divided by the average of the 9 weeks before 3 August, each rounded to a whole number first.
+
+**Since 3 August:** the PR count, repos, private PRs, median PR size, size mix, test share and the lines table all count PRs merged on or after 3 August 2026.
+
 ## Lines shipped
 
 A PR's size is the lines it added plus the lines it removed, in files a person writes. These files are left out:
