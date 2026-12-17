@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Daily refresh, run from its own clone of main (the service resets it first), so it never
-# commits to a branch someone is working on. Commits use an identity no GitHub account owns, so they
-# add nothing to the contribution graph.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
