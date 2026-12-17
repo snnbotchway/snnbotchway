@@ -12,6 +12,9 @@ STATS_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(STATS_DIR))  # update.sh runs `python3 -I`, which leaves the script's folder off the path
 
 import prs_chart  # noqa: E402
+from charting import Anchor, Theme  # noqa: E402
+from weekly import WeeklyPrs  # noqa: E402
+
 REPO_ROOT = STATS_DIR.parent
 STATS_FILE = STATS_DIR / "stats.json"
 TEMPLATE_FILE = STATS_DIR / "readme-template.md"
@@ -41,11 +44,6 @@ SPACE_UNDER_SUMMARY = 12
 FONT = '-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif'
 
 
-class Theme(StrEnum):
-    LIGHT = "light"
-    DARK = "dark"
-
-
 class Chart(StrEnum):
     PRS = "prs"
     LINES = "lines"
@@ -68,12 +66,6 @@ class SizeKey(StrEnum):
     M = "m"
     L = "l"
     XL = "xl"
-
-
-class Anchor(StrEnum):
-    START = "start"
-    MIDDLE = "middle"
-    END = "end"
 
 
 @dataclass(frozen=True)
@@ -312,8 +304,8 @@ def lines_chart(stats: dict, frame: Frame, theme: Theme) -> str:
 
 
 def prs_picture(alt: str) -> str:
-    """The phone source comes first and names no colour scheme: GitHub rewrites every source that does, by its
-    theme setting, and would drop the width test. The phone SVG switches colours itself."""
+    # GitHub's themed-picture script replaces the whole media query of any source that names a colour scheme when
+    # the viewer has picked a fixed theme, so the phone source names none and its SVG switches colours itself.
     return (f'<picture><source media="(max-width: {PHONE_MAX_WIDTH}px)" srcset="assets/{Chart.PRS}-phone.svg">'
             f'<source media="(prefers-color-scheme: dark)" srcset="assets/{Chart.PRS}-{Theme.DARK}.svg">'
             f'<img src="assets/{Chart.PRS}-{Theme.LIGHT}.svg" alt="{escape(alt)}" width="{PRS_DISPLAY_WIDTH}">'
@@ -347,7 +339,7 @@ def lines_alt(months: dict, keys: list[str], partial: bool, cap: int) -> str:
     return f"Lines shipped per month, each PR counted up to {cap:,} lines: " + "; ".join(entries)
 
 
-def readme(stats: dict, frame: Frame, weekly: prs_chart.WeeklyPrs) -> str:
+def readme(stats: dict, frame: Frame, weekly: WeeklyPrs) -> str:
     months, since = stats["months"], stats["since_surge"]
     generated = date.fromisoformat(stats["generated"])
     surge = date.fromisoformat(stats["surge_week"])
@@ -392,8 +384,6 @@ def surge_month(stats: dict) -> date:
     return date.fromisoformat(stats["surge_week"]).replace(day=1)
 
 
-# The end-label column keeps the width it had when this chart sat under the monthly PR chart and shared its
-# "100–1k lines" labels, so the lines chart looks as it did.
 END_LABEL_MIN_WIDTH = noto_sans_width("100–1k lines", LABEL_SIZE)
 
 
@@ -413,7 +403,7 @@ def main() -> None:
     stats = json.loads(STATS_FILE.read_text())
     keys = charted_months(stats)
     frame = frame_for(stats, keys)
-    weekly = prs_chart.WeeklyPrs(stats)
+    weekly = WeeklyPrs(stats)
     ASSETS_DIR.mkdir(exist_ok=True)
     for theme in Theme:
         (ASSETS_DIR / f"{Chart.PRS}-{theme}.svg").write_text(prs_chart.draw(weekly, theme, prs_chart.Form.DESKTOP))
