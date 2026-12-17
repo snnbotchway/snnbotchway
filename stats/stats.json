@@ -157,13 +157,13 @@
       "xl": 23
     },
     "2026-12": {
-      "prs": 134,
-      "private": 133,
-      "additions": 77924,
-      "deletions": 53091,
+      "prs": 136,
+      "private": 134,
+      "additions": 79129,
+      "deletions": 53530,
       "s": 45,
-      "m": 49,
-      "l": 32,
+      "m": 50,
+      "l": 33,
       "xl": 8
     }
   },
@@ -196,23 +196,23 @@
     "2026-11-23": 135,
     "2026-11-30": 59,
     "2026-12-07": 72,
-    "2026-12-14": 33
+    "2026-12-14": 35
   },
   "since_surge": {
-    "prs": 841,
+    "prs": 843,
     "repos": "30+",
-    "private_prs": 777,
+    "private_prs": 778,
     "private_projects": "20+",
     "sizes": {
       "s": 323,
-      "m": 325,
-      "l": 147,
+      "m": 326,
+      "l": 148,
       "xl": 46
     },
-    "large": 193,
+    "large": 194,
     "extra_large": 46,
-    "median": 219,
-    "lines_shipped": 1235789,
+    "median": 225,
+    "lines_shipped": 1237433,
     "test_share": 0.227
   },
   "baseline": {
