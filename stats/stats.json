@@ -6,7 +6,7 @@
   "size_bands": [
     {
       "key": "s",
-      "label": "<100",
+      "label": "Under 100 lines",
       "floor": 0
     },
     {
@@ -157,11 +157,11 @@
       "xl": 23
     },
     "2026-12": {
-      "prs": 133,
-      "private": 132,
-      "additions": 77866,
-      "deletions": 53053,
-      "s": 44,
+      "prs": 134,
+      "private": 133,
+      "additions": 77924,
+      "deletions": 53091,
+      "s": 45,
       "m": 49,
       "l": 32,
       "xl": 8
@@ -196,23 +196,23 @@
     "2026-11-23": 135,
     "2026-11-30": 59,
     "2026-12-07": 72,
-    "2026-12-14": 32
+    "2026-12-14": 33
   },
   "since_surge": {
-    "prs": 840,
+    "prs": 841,
     "repos": "30+",
-    "private_prs": 776,
+    "private_prs": 777,
     "private_projects": "20+",
     "sizes": {
-      "s": 322,
+      "s": 323,
       "m": 325,
       "l": 147,
       "xl": 46
     },
     "large": 193,
     "extra_large": 46,
-    "median": 222,
-    "lines_shipped": 1235693,
+    "median": 219,
+    "lines_shipped": 1235789,
     "test_share": 0.227
   },
   "baseline": {

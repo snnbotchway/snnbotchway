@@ -1,9 +1,3 @@
-"""Count merged PRs and the hand-written lines in them, and write aggregate totals only.
-
-Per-PR data (repo names, titles, file paths) stays in the local cache; the
-written stats.json holds weekly and monthly totals, so publishing it reveals no private work.
-"""
-
 import fnmatch
 import json
 import re
@@ -16,7 +10,7 @@ from pathlib import Path
 
 USER = "snnbotchway"
 FIRST_MONTH = date(2025, 11, 1)
-SURGE_WEEK = date(2026, 8, 3)  # Monday of the week I started building my agent workflow
+SURGE_WEEK = date(2026, 8, 3)
 BASELINE_MONTHS = 3
 BASELINE_WEEKS = 9
 LINE_CAP_PER_PR = 5000
@@ -33,7 +27,9 @@ class Size(StrEnum):
     XL = "xl"
 
 
-SIZE_BANDS = [(Size.S, 0, "<100"), (Size.M, 100, "100–1k"), (Size.L, 1000, "1k–5k"), (Size.XL, 5000, "5k+")]
+SIZE_BANDS = [
+    (Size.S, 0, "Under 100 lines"), (Size.M, 100, "100–1k"), (Size.L, 1000, "1k–5k"), (Size.XL, 5000, "5k+"),
+]
 FLOORS = {size: floor for size, floor, _ in SIZE_BANDS}
 
 LOCKFILES = {"bun.lockb", "package-lock.json", "pnpm-lock.yaml", "go.sum"}
@@ -207,7 +203,6 @@ def rough_count(n: int) -> str:
 
 
 def week_of(day: date) -> date:
-    """ISO weeks: Monday to Sunday."""
     return day - timedelta(days=day.weekday())
 
 
