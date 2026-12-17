@@ -51,13 +51,15 @@ class WeeklyPrs:
     @property
     def headline(self) -> str:
         if self.multiple is None:
-            return f"My merged PRs a week went from {self.before} to {self.recent} after I built my agent workflow"
+            return f"My merged PRs a week went from {self.before:,} to {self.recent:,} after I built my agent workflow"
         return f"My merged PRs a week grew {self.multiple}x after I built my agent workflow"
+
+    def dated(self, day: date) -> str:
+        return short_date(day) if day.year == self.generated.year else f"{short_date(day)}, {day.year}"
 
     @property
     def since(self) -> str:
-        day = short_date(self.surge)
-        return day if self.surge.year == self.generated.year else f"{day}, {self.surge.year}"
+        return self.dated(self.surge)
 
     @property
     def surge_index(self) -> int | None:
@@ -75,16 +77,16 @@ class WeeklyPrs:
 
     def footnote(self) -> str:
         ratio = f"{self.multiple}x = " if self.multiple is not None else ""
-        return (f"{ratio}{self.recent} a week (average of the last {RECENT_WEEKS} full weeks) vs {self.before} a week "
-                f"(the {self.baseline_weeks} weeks before {self.since}). Week of "
+        return (f"{ratio}{self.recent:,} a week (average of the last {RECENT_WEEKS} full weeks) vs "
+                f"{self.before:,} a week (the {self.baseline_weeks} weeks before {self.since}). Week of "
                 f"{short_date(self.current.start)} is in progress: {self.days_in} of {DAYS_IN_WEEK} days.")
 
     def alt(self) -> str:
         mix = ", ".join(f"{band.share}% {band.label.lower()}" for band in self.bands)
         ratio = f", {self.multiple} times as many" if self.multiple is not None else ""
-        return (f"Merged PRs per week, {self.span()}. About {self.before} a week in the {self.baseline_weeks} weeks "
+        return (f"Merged PRs per week, {self.span()}. About {self.before:,} a week in the {self.baseline_weeks} weeks "
                 f"before {self.since}, when I started building my agent workflow, and about "
-                f"{self.recent} a week over the last {RECENT_WEEKS} full weeks{ratio}. Busiest week: {self.peak.prs} "
-                f"in the week of {short_date(self.peak.start)}. This week so far: {self.current.prs} in "
-                f"{self.days_in} of {DAYS_IN_WEEK} days. Since {self.since}: {self.since_prs:,} PRs, median "
-                f"{self.median:,} lines. PR sizes: {mix}.")
+                f"{self.recent:,} a week over the last {RECENT_WEEKS} full weeks{ratio}. Busiest week: "
+                f"{self.peak.prs:,} in the week of {self.dated(self.peak.start)}. This week so far: "
+                f"{self.current.prs:,} in {self.days_in} of {DAYS_IN_WEEK} days. Since {self.since}: "
+                f"{self.since_prs:,} PRs, median {self.median:,} lines. PR sizes: {mix}.")
