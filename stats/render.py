@@ -296,18 +296,23 @@ def lines_chart(stats: dict, frame: Frame, theme: Theme) -> str:
     return svg.render(draw_month_axis(svg, frame, base) + 8)
 
 
+def asset(chart: Chart, variant: Theme | prs_chart.Form) -> str:
+    return f"{chart}-{variant}.svg"
+
+
 def prs_picture(alt: str) -> str:
     # GitHub's themed-picture script replaces the whole media query of any source that names a colour scheme when
     # the viewer has picked a fixed theme, so the phone source names none and its SVG switches colours itself.
-    return (f'<picture><source media="(max-width: {PHONE_MAX_WIDTH}px)" srcset="assets/{Chart.PRS}-phone.svg">'
-            f'<source media="(prefers-color-scheme: dark)" srcset="assets/{Chart.PRS}-{Theme.DARK}.svg">'
-            f'<img src="assets/{Chart.PRS}-{Theme.LIGHT}.svg" alt="{escape(alt)}" width="{PRS_DISPLAY_WIDTH}">'
+    phone = asset(Chart.PRS, prs_chart.Form.PHONE)
+    return (f'<picture><source media="(max-width: {PHONE_MAX_WIDTH}px)" srcset="assets/{phone}">'
+            f'<source media="(prefers-color-scheme: dark)" srcset="assets/{asset(Chart.PRS, Theme.DARK)}">'
+            f'<img src="assets/{asset(Chart.PRS, Theme.LIGHT)}" alt="{escape(alt)}" width="{PRS_DISPLAY_WIDTH}">'
             '</picture>')
 
 
 def picture(chart: Chart, alt: str) -> str:
-    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{chart}-{Theme.DARK}.svg">'
-            f'<img src="assets/{chart}-{Theme.LIGHT}.svg" alt="{escape(alt)}" width="{DISPLAY_WIDTH}"></picture>')
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{asset(chart, Theme.DARK)}">'
+            f'<img src="assets/{asset(chart, Theme.LIGHT)}" alt="{escape(alt)}" width="{DISPLAY_WIDTH}"></picture>')
 
 
 def is_partial(month: date, generated: date) -> bool:
@@ -399,9 +404,9 @@ def main() -> None:
     weekly = WeeklyPrs(stats)
     ASSETS_DIR.mkdir(exist_ok=True)
     for theme in Theme:
-        (ASSETS_DIR / f"{Chart.PRS}-{theme}.svg").write_text(prs_chart.draw(weekly, theme, prs_chart.Form.DESKTOP))
-        (ASSETS_DIR / f"{Chart.LINES}-{theme}.svg").write_text(lines_chart(stats, frame, theme))
-    (ASSETS_DIR / f"{Chart.PRS}-phone.svg").write_text(prs_chart.draw(weekly, None, prs_chart.Form.PHONE))
+        (ASSETS_DIR / asset(Chart.PRS, theme)).write_text(prs_chart.draw(weekly, theme, prs_chart.Form.DESKTOP))
+        (ASSETS_DIR / asset(Chart.LINES, theme)).write_text(lines_chart(stats, frame, theme))
+    (ASSETS_DIR / asset(Chart.PRS, prs_chart.Form.PHONE)).write_text(prs_chart.draw(weekly, None, prs_chart.Form.PHONE))
     README_FILE.write_text(readme(stats, frame, weekly))
 
 
