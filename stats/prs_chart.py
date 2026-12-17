@@ -109,8 +109,9 @@ def text_width(text: str, size: float, weight: int = REGULAR) -> float:
 
 
 def font_face(texts: list[str]) -> str:
-    """Geist is variable, so one subset file serves every weight."""
-    font = TTFont(FONT_FILE)
+    """Geist is variable, so one subset file serves every weight. The font's timestamp stays as shipped, so an
+    unchanged chart writes the same bytes and the daily job has nothing to commit."""
+    font = TTFont(FONT_FILE, recalcTimestamp=False)
     options = subset.Options()
     options.flavor = "woff2"
     options.layout_features = ["tnum", "kern", "liga"]
@@ -251,6 +252,12 @@ class WeeklyPrs:
         return f"My merged PRs a week grew {self.multiple}x after I built my agent workflow"
 
     @property
+    def since(self) -> str:
+        """The surge week's date, with its year once the stats are from a later year."""
+        day = short_date(self.surge)
+        return day if self.surge.year == self.generated.year else f"{day}, {self.surge.year}"
+
+    @property
     def surge_index(self) -> int | None:
         return next((i for i, w in enumerate(self.weeks) if w.start == self.surge), None)
 
@@ -267,17 +274,17 @@ class WeeklyPrs:
     def footnote(self) -> str:
         ratio = f"{self.multiple}x = " if self.multiple is not None else ""
         return (f"{ratio}{self.recent} a week (average of the last {RECENT_WEEKS} full weeks) vs {self.before} a week "
-                f"(the {self.baseline_weeks} weeks before {short_date(self.surge)}). Week of "
+                f"(the {self.baseline_weeks} weeks before {self.since}). Week of "
                 f"{short_date(self.current.start)} is in progress: {self.days_in} of 7 days.")
 
     def alt(self) -> str:
         mix = ", ".join(f"{share}% {band_name(key, label)}" for key, label, share in self.shares())
         ratio = f", {self.multiple} times as many" if self.multiple is not None else ""
         return (f"Merged PRs per week, {self.span()}. About {self.before} a week in the {self.baseline_weeks} weeks "
-                f"before {short_date(self.surge)}, when I started building my agent workflow, and about "
+                f"before {self.since}, when I started building my agent workflow, and about "
                 f"{self.recent} a week over the last {RECENT_WEEKS} full weeks{ratio}. Busiest week: {self.peak.prs} "
                 f"in the week of {short_date(self.peak.start)}. This week so far: {self.current.prs} in "
-                f"{self.days_in} of 7 days. Since {short_date(self.surge)}: {self.since_prs:,} PRs, median "
+                f"{self.days_in} of 7 days. Since {self.since}: {self.since_prs:,} PRs, median "
                 f"{self.median:,} lines; {mix}.")
 
 
@@ -326,12 +333,16 @@ def draw(data: WeeklyPrs, theme: str | None, form: Form) -> str:
     base = top + plot_h
     k = plot_h / max(data.peak.prs, 1)
     n = len(data.weeks)
-    inner = layout.width - layout.gutter
+    level_size = layout.small + 1
+    recent_label = f"about {data.recent:,}"
+    # the recent level's label starts 10px past the last bar's right edge, in the gutter; widen the gutter
+    # when a longer number would run past the edge
+    gutter = max(layout.gutter, math.ceil(text_width(recent_label, level_size, MEDIUM)) + 11 - layout.gap)
+    inner = layout.width - gutter
     pitch = math.floor(inner / n) if crisp else inner / n
     gap = layout.gap
     bar = pitch - gap
     si = data.surge_index
-    level_size = layout.small + 1
 
     def height(prs: int) -> float:
         return round(prs * k) if crisp else prs * k
@@ -357,7 +368,7 @@ def draw(data: WeeklyPrs, theme: str | None, form: Form) -> str:
         svg.text(fx + 6.5, top - 20, f"{short_date(data.surge)}: {note}", layout.small, "muted", MEDIUM)
     if si is not None and si >= data.baseline_weeks:
         tallest_before = max(w.prs for w in data.weeks[:si])
-        svg.text(0, base - tallest_before * k - 9, f"about {data.before} a week", level_size, "muted", MEDIUM)
+        svg.text(0, base - tallest_before * k - 9, f"about {data.before:,} a week", level_size, "muted", MEDIUM)
 
     # the recent level: a solid rule over the last full weeks, dotted out to its label in the gutter
     a0 = (n - 1 - RECENT_WEEKS) * pitch
@@ -366,13 +377,13 @@ def draw(data: WeeklyPrs, theme: str | None, form: Form) -> str:
     svg.line(a0, ay, a1, ay, "ink", 1.5 if crisp else 1.2, crisp=False)
     end = n * pitch - gap
     svg.line(a1 + 2, ay, end + 6, ay, "faint", dash="1 3", crisp=False)
-    svg.text(end + 10, ay - 2, f"about {data.recent}", level_size, "muted", MEDIUM)
+    svg.text(end + 10, ay - 2, recent_label, level_size, "muted", MEDIUM)
     svg.text(end + 10, ay - 2 + level_size * 1.2, "a week", level_size, "muted", MEDIUM)
 
     def value_label(i: int) -> None:
         week = data.weeks[i]
-        svg.text(i * pitch + bar / 2, base - week.prs * k - 7, str(week.prs), level_size, weight=BOLD, anchor="middle",
-                 halo=True)
+        x, y = i * pitch + bar / 2, base - week.prs * k - 7
+        svg.text(x, y, f"{week.prs:,}", level_size, weight=BOLD, anchor="middle", halo=True)
 
     peak = data.weeks.index(data.peak)
     under_recent_rule = peak >= n - 1 - RECENT_WEEKS and abs(data.peak.prs - data.recent) * k < level_size + 8
@@ -389,7 +400,7 @@ def draw(data: WeeklyPrs, theme: str | None, form: Form) -> str:
         svg.text(x, y, label, layout.tick, "faint", anchor=anchor)
 
     y += 34
-    svg.text(0, y, f"Since {short_date(data.surge)}: {data.since_prs:,} PRs, median {data.median:,} lines",
+    svg.text(0, y, f"Since {data.since}: {data.since_prs:,} PRs, median {data.median:,} lines",
              layout.sub, weight=BOLD)
     y = size_strip(svg, layout, data, y + 12) + 24
     for row in wrap(data.footnote(), layout.small, REGULAR, layout.width):

@@ -369,7 +369,7 @@ def readme(stats: dict, frame: Frame, weekly: prs_chart.WeeklyPrs) -> str:
     floors = {band["key"]: band["floor"] for band in stats["size_bands"]}
     return Template(TEMPLATE_FILE.read_text()).substitute(
         surge_month=surge_name,
-        surge_day=prs_chart.short_date(surge),
+        surge_day=weekly.since,
         prs_chart=prs_picture(weekly.alt()),
         lines_chart=picture(Chart.LINES, lines_alt_text),
         private=f"{since['private_prs']:,}",
