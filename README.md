@@ -2,13 +2,13 @@
 
 Agents have written all my code since January. In August I started building my own workflow and agent fleet around them, and I keep improving both. I run it from [T3 Code](https://github.com/pingdotgg/t3code) on my PC or my phone. I write the spec, agents build it in parallel, and nothing gets merged until it's tested, reviewed (up to three times) and green on CI. That's the jump you see below.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/prs-dark.svg"><img src="assets/prs-light.svg" alt="Merged PRs per month, stacked by lines per PR: 20, 21 and 27 from May to July 2026, then 23 in August, 66 in September, 164 in October and 454 in November" width="560"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/prs-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/prs-dark.svg"><img src="assets/prs-light.svg" alt="Merged PRs per week, Jun 1 to Dec 17, 2026. About 5 a week in the 9 weeks before Aug 3, when I started building my agent workflow, and about 87 a week over the last 4 full weeks, 17 times as many. Busiest week: 169 in the week of Nov 9. This week so far: 32 in 4 of 7 days. Since Aug 3: 840 PRs, median 222 lines; 38% under 100 lines, 39% 100–1k lines, 18% 1k–5k lines, 5% 5k+ lines." width="820"></picture>
 
-Since August: **827** PRs in **30+** repos. Half are under **228** lines and 90% are under **2,915**. Tests make up **22%** of the lines I change. [Here's a typical one.](https://github.com/snnbotchway/faultline/pull/22)
+Since Aug 3: **840** PRs in **30+** repos. Tests make up **23%** of the lines I change. [Here's a typical one.](https://github.com/snnbotchway/faultline/pull/22)
 
 ### My best work is private
 
-[**764** of those 827 PRs](https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md) went to 20+ private projects for my employer and clients. All of it runs in production, and I can't link any of it. Think internal systems a business runs on every day, payment and messaging tools, and DeFi backends. Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com) and I'll walk you through it, as far as my NDAs allow.
+[**776** of those 840 PRs](https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md) went to 20+ private projects for my employer and clients. All of it runs in production, and I can't link any of it. Think internal systems a business runs on every day, payment and messaging tools, and DeFi backends. Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com) and I'll walk you through it, as far as my NDAs allow.
 
 ### What I can show
 
@@ -27,11 +27,11 @@ Since August: **827** PRs in **30+** repos. Half are under **228** lines and 90%
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/lines-dark.svg"><img src="assets/lines-light.svg" alt="Lines shipped per month, each PR counted up to 5,000 lines: 4k added and 3k deleted in May 2026; 7k added and 1k deleted in June; 11k added and 1k deleted in July; 13k added and 4k deleted in August; 36k added and 22k deleted in September; 99k added and 37k deleted in October; 278k added and 78k deleted in November" width="560"></picture>
 
-Measure | Since August
+Measure | Since Aug 3
 --- | --:
 [Lines shipped](https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md#lines-shipped), uncapped | 1.2M
-PRs of 1,000 lines or more | 191
-PRs of 5,000 lines or more | 45
+PRs of 1,000 lines or more | 193
+PRs of 5,000 lines or more | 46
 
 </details>
 
