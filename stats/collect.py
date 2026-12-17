@@ -1,7 +1,7 @@
 """Count merged PRs and the hand-written lines in them, and write aggregate totals only.
 
 Per-PR data (repo names, titles, file paths) stays in the local cache; the
-written stats.json holds monthly totals, so publishing it reveals no private work.
+written stats.json holds weekly and monthly totals, so publishing it reveals no private work.
 """
 
 import fnmatch
@@ -16,8 +16,9 @@ from pathlib import Path
 
 USER = "snnbotchway"
 FIRST_MONTH = date(2025, 11, 1)
-SURGE_MONTH = "2026-08"
+SURGE_WEEK = date(2026, 8, 3)  # Monday of the week I started building my agent workflow
 BASELINE_MONTHS = 3
+BASELINE_WEEKS = 9
 LINE_CAP_PER_PR = 5000
 DATA_FILE_LINE_LIMIT = 500
 
@@ -205,11 +206,24 @@ def rough_count(n: int) -> str:
     return str(n) if n < 5 else f"{n // 5 * 5}+"
 
 
+def week_of(day: date) -> date:
+    """ISO weeks: Monday to Sunday."""
+    return day - timedelta(days=day.weekday())
+
+
+def week_starts(until: date):
+    week = SURGE_WEEK - timedelta(weeks=BASELINE_WEEKS)
+    while week <= until:
+        yield week
+        week += timedelta(weeks=1)
+
+
 def summarize(rows: list[dict], today: date) -> dict:
     months = {
         m.strftime("%Y-%m"): {"prs": 0, "private": 0, "additions": 0, "deletions": 0, **{s.value: 0 for s in Size}}
         for m in month_starts(today)
     }
+    weeks = {w.isoformat(): 0 for w in week_starts(today)}
     for row in rows:
         month = months[row["month"]]
         month["prs"] += 1
@@ -218,6 +232,9 @@ def summarize(rows: list[dict], today: date) -> dict:
         additions, deletions = capped(row)
         month["additions"] += additions
         month["deletions"] += deletions
+        week = week_of(row["merged"]).isoformat()
+        if week in weeks:
+            weeks[week] += 1
 
     def window(since: date) -> dict:
         picked = [r for r in rows if r["merged"] >= since]
@@ -228,22 +245,25 @@ def summarize(rows: list[dict], today: date) -> dict:
             "repos": rough_count(len({r["repo"] for r in picked})),
             "private_prs": sum(r["private"] for r in picked),
             "private_projects": rough_count(len({r["repo"] for r in picked if r["private"]})),
+            "sizes": {size.value: sum(size_of(t) == size for t in totals) for size in Size},
             "large": sum(t >= FLOORS[Size.L] for t in totals),
             "extra_large": sum(t >= FLOORS[Size.XL] for t in totals),
             "median": round(statistics.median(totals)) if totals else 0,
-            "p90": totals[int(len(totals) * 0.9)] if totals else 0,
             "lines_shipped": written,
             "test_share": round(sum(r["tests"] for r in picked) / written, 3) if written else 0,
         }
 
-    baseline = sorted(key for key in months if key < SURGE_MONTH)[-BASELINE_MONTHS:]
+    surge_month = f"{SURGE_WEEK:%Y-%m}"
+    baseline = sorted(key for key in months if key < surge_month)[-BASELINE_MONTHS:]
     return {
         "generated": today.isoformat(),
-        "surge_month": SURGE_MONTH,
+        "surge_week": SURGE_WEEK.isoformat(),
+        "baseline_weeks": BASELINE_WEEKS,
         "line_cap_per_pr": LINE_CAP_PER_PR,
         "size_bands": [{"key": size.value, "label": label, "floor": floor} for size, floor, label in SIZE_BANDS],
         "months": months,
-        "since_surge": window(date.fromisoformat(f"{SURGE_MONTH}-01")),
+        "weeks": weeks,
+        "since_surge": window(SURGE_WEEK),
         "baseline": {
             "first_month": baseline[0],
             "last_month": baseline[-1],
