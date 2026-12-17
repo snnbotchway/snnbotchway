@@ -35,7 +35,6 @@ PLOT_TOP = 92
 LINES_PLOT_HEIGHT = 190
 AXIS_GAP = 28
 YEAR_GAP = 22
-BAR_SHARE = 0.56
 LEADER = 12
 DOT = 4.5
 SPACE_UNDER_SUMMARY = 12
@@ -201,19 +200,8 @@ class Frame:
     def step(self) -> float:
         return (self.right - self.left) / len(self.keys)
 
-    @property
-    def last(self) -> int:
-        return len(self.keys) - 1
-
     def centre(self, i: int) -> float:
         return self.left + self.step * (i + 0.5)
-
-    @property
-    def bar(self) -> float:
-        return self.step * BAR_SHARE
-
-    def bar_left(self, i: int) -> float:
-        return self.centre(i) - self.bar / 2
 
     @property
     def surge_x(self) -> float:
