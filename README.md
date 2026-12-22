@@ -4,7 +4,7 @@ Agents have written all my code since January. In August I started building my o
 
 <picture><source media="(max-width: 600px)" srcset="assets/prs-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/prs-dark.svg"><img src="assets/prs-light.svg" alt="Merged PRs per week, Jun 1 to Dec 22, 2026. About 5 a week in the 9 weeks before Aug 3, when I started building my agent workflow, and about 83 a week over the last 4 full weeks, 17 times as many. Busiest week: 169 in the week of Nov 9. This week so far: 9 in 2 of 7 days. Since Aug 3: 884 PRs, median 232 lines. PR sizes: 38% under 100 lines, 38% 100–1k, 18% 1k–5k, 6% 5k+." width="820"></picture>
 
-Since Aug 3: **884** PRs in **30+** repos. Tests make up **22%** of the lines I change. [Here's a typical one.](https://github.com/snnbotchway/faultline/pull/22)
+Since Aug 3: **884** PRs in **30+** repos. Tests make up **22%** of the lines I change. [Here's one that another team reviewed.](https://github.com/OpenZeppelin/openzeppelin-relayer/pull/892)
 
 ### My best work is private
 
@@ -12,6 +12,7 @@ Since Aug 3: **884** PRs in **30+** repos. Tests make up **22%** of the lines I 
 
 ### What I can show
 
+- [OptiFPL](https://optifpl.com): my Fantasy Premier League planner. It plans your transfers, captain and chips for the rest of the season and can make the moves for you. I also tested an AI agent against it on 200 real teams, and the agent lost, so it's not in the product.
 - [faultline](https://github.com/snnbotchway/faultline): a better frontend for self-hosted GlitchTip. Issues, uptime, performance, logs, releases, alerts, the lot. I built it for the error tracking we run at work.
 - [django-entra-staff](https://github.com/snnbotchway/django-entra-staff): staff sign-in for Django apps. Microsoft Entra, passwords that need an authenticator code, and access by group. Our internal apps at work sign in with it.
 - [Scrimly](https://github.com/snnbotchway/scrimly-case-study): a tournament platform for mobile esports that I built on my own and ran in production. Teams uploaded their match screenshots and AI read the scores straight into the leaderboard.
@@ -35,6 +36,6 @@ PRs of 5,000 lines or more | 49
 
 </details>
 
-Hiring? Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com).
+Want to work together? Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com).
 
 <sub>Updated 22 Dec 2026 · <a href="https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md">How these numbers are counted</a></sub>

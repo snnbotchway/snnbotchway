@@ -4,7 +4,7 @@ Agents have written all my code since January. In ${surge_month} I started build
 
 ${prs_chart}
 
-Since ${surge_day}: **${prs}** PRs in **${repos}** repos. Tests make up **${tests}%** of the lines I change. [Here's a typical one.](https://github.com/snnbotchway/faultline/pull/22)
+Since ${surge_day}: **${prs}** PRs in **${repos}** repos. Tests make up **${tests}%** of the lines I change. [Here's one that another team reviewed.](https://github.com/OpenZeppelin/openzeppelin-relayer/pull/892)
 
 ### My best work is private
 
@@ -12,6 +12,7 @@ Since ${surge_day}: **${prs}** PRs in **${repos}** repos. Tests make up **${test
 
 ### What I can show
 
+- [OptiFPL](https://optifpl.com): my Fantasy Premier League planner. It plans your transfers, captain and chips for the rest of the season and can make the moves for you. I also tested an AI agent against it on 200 real teams, and the agent lost, so it's not in the product.
 - [faultline](https://github.com/snnbotchway/faultline): a better frontend for self-hosted GlitchTip. Issues, uptime, performance, logs, releases, alerts, the lot. I built it for the error tracking we run at work.
 - [django-entra-staff](https://github.com/snnbotchway/django-entra-staff): staff sign-in for Django apps. Microsoft Entra, passwords that need an authenticator code, and access by group. Our internal apps at work sign in with it.
 - [Scrimly](https://github.com/snnbotchway/scrimly-case-study): a tournament platform for mobile esports that I built on my own and ran in production. Teams uploaded their match screenshots and AI read the scores straight into the leaderboard.
@@ -35,6 +36,6 @@ PRs of ${extra_large_floor} lines or more | ${extra_large}
 
 </details>
 
-Hiring? Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com).
+Want to work together? Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com).
 
 <sub>Updated ${updated} · <a href="${method_url}">How these numbers are counted</a></sub>
