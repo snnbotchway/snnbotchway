@@ -2,7 +2,7 @@
 
 Agents have written all my code since January. In August I started building my own workflow and agent fleet around them, and I keep improving both. I run it from [T3 Code](https://github.com/pingdotgg/t3code) on my PC or my phone. I write the spec, agents build it in parallel, and nothing gets merged until it's tested, reviewed (up to three times) and green on CI. That's the jump you see below.
 
-<picture><source media="(max-width: 600px)" srcset="assets/prs-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/prs-dark.svg"><img src="assets/prs-light.svg" alt="Merged PRs per week, Jun 1 to Dec 26, 2026. About 5 a week in the 9 weeks before Aug 3, when I started building my agent workflow, and about 83 a week over the last 4 full weeks, 17 times as many. Busiest week: 169 in the week of Nov 9. This week so far: 79 in 6 of 7 days. Since Aug 3: 954 PRs, median 244 lines. PR sizes: 37% under 100 lines, 38% 100–1k, 19% 1k–5k, 5% 5k+." width="820"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/prs-phone.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/prs-dark.svg"><img src="assets/prs-light.svg" alt="Merged PRs per week, Jun 1 to Dec 27, 2026. About 5 a week in the 9 weeks before Aug 3, when I started building my agent workflow, and about 83 a week over the last 4 full weeks, 17 times as many. Busiest week: 169 in the week of Nov 9. This week so far: 79 in 7 of 7 days. Since Aug 3: 954 PRs, median 244 lines. PR sizes: 37% under 100 lines, 38% 100–1k, 19% 1k–5k, 5% 5k+." width="820"></picture>
 
 Since Aug 3: **954** PRs in **30+** repos. Tests make up **22%** of the lines I change. [Here's one that another team reviewed.](https://github.com/OpenZeppelin/openzeppelin-relayer/pull/892)
 
@@ -38,4 +38,4 @@ PRs of 5,000 lines or more | 52
 
 Want to work together? Email me at [solomonbotchway7@gmail.com](mailto:solomonbotchway7@gmail.com).
 
-<sub>Updated 26 Dec 2026 · <a href="https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md">How these numbers are counted</a></sub>
+<sub>Updated 27 Dec 2026 · <a href="https://github.com/snnbotchway/snnbotchway/blob/main/stats/README.md">How these numbers are counted</a></sub>
